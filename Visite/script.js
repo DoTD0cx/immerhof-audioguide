@@ -590,12 +590,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (prete) {
       pastille.dataset.etat = "pret";
       pastilleTexte.textContent = "Prête";
-      pastille.title = "Votre visite est prête";
-      pastille.setAttribute("aria-label", "Votre visite est prête");
+      pastille.title = "Visite prête hors ligne";
+      pastille.setAttribute("aria-label", "Visite prête hors ligne");
     } else if (fichiersDisponibles === stations.length && stations.length > 0) {
       pastille.dataset.etat = "encours";
       pastilleTexte.textContent = "Vérification…";
-      pastille.title = "Préparation de votre visite. Touchez pour réessayer.";
+      pastille.title = "Préparation de la visite hors ligne. Touchez pour réessayer.";
       pastille.setAttribute("aria-label", pastille.title);
       rappelPreparation = setTimeout(afficherPreparationVerifiee, 1500);
     }
@@ -606,9 +606,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     pastilleTexte.textContent = etat === "pret" ? "Vérification…" : (texte === "En ligne" ? "Préparation…" : texte);
     const titres = {
       pret:    "Vérification de votre visite…",
-      encours: "Préparation de votre visite en cours.",
+      encours: "Préparation de la visite hors ligne…",
       erreur:  "Préparation incomplète. Touchez pour réessayer.",
-      vide:    "Préparation de votre visite. Touchez pour réessayer."
+      vide:    "Préparation de la visite hors ligne. Touchez pour réessayer."
     };
     pastille.title = titres[etat] || "";
     pastille.setAttribute("aria-label", titres[etat] || "État de votre visite");
@@ -616,9 +616,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     horsligneCarte.dataset.etat = etat;
     const titresCarte = {
       pret: "Les audios sont prêts hors ligne",
-      encours: "Enregistrement des audios…",
+      encours: "Préparation de la visite hors ligne…",
       erreur: "Téléchargement à compléter",
-      vide: "Préparer l’écoute hors ligne"
+      vide: "Préparation de la visite hors ligne…"
     };
     horsligneTitre.textContent = titresCarte[etat];
     const detailsCarte = {
